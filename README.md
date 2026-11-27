@@ -1,8 +1,8 @@
-# Keepsake: landing page
+# Bose — Audio Equipment Landing Page
 
-Лендінг цифрової агенції, зібраний на Vite + Pug + SCSS.
+Адаптивний промо-лендінг аудіотехніки **Bose**, реалізований за допомогою автоматизованого фронтенд-процесу на базі **Vite**, **Pug** та модульного **SCSS**.
 
-**Демо:** https://OleksandrDaneliuk.github.io/landing-keepsake-vite/
+**Демо:** https://OleksandrDaneliuk.github.io/landing-bose/
 
 ## Вимоги до середовища
 
@@ -21,41 +21,48 @@ npm run lint       # Stylelint + Prettier --check
 npm run images     # AVIF/WebP/JPEG з images-src/ у src/assets/images/
 ```
 
-## Структура проєкту
+## БЕМ-декомпозиція сторінки
 
-```
-landing-keepsake-vite/
-├── .github/workflows/deploy.yml   # публікація на GitHub Pages
-├── .husky/                        # pre-commit (lint-staged)
-├── raw-images/                    # оригінали зображень
-├── scripts/images.mjs             # конвертація зображень (sharp)
-├── src/
-│   ├── assets/images/             # AVIF, WebP, JPEG у двох ширинах
-│   ├── components/                # header, footer, sections/*
-│   ├── data/                      # масиви об'єктів для кожної секції
-│   ├── includes/                  # SVG-спрайт
-│   ├── layouts/main.pug           # базовий макет
-│   ├── mixins/                    # +btn, +icon, +picture, +work-card, ...
-│   ├── pages/index.pug            # сторінка
-│   └── styles/                    # SCSS (abstracts, base, layout, components)
-├── .browserslistrc
-├── postcss.config.js
-├── vite.config.js
-└── package.json
-```
+Сторінку розбито на незалежні перевикористовувані БЕМ-блоки з урахуванням станів та модифікаторів:
 
-## Архітектура
+- **`header`** — верхня панель навігації:
+  - `header__container`, `header__logo`, `header__actions`, `header__phone`, `header__burger`
+- **`menu`** — повноекранне виїзне меню навігації:
+  - `menu__top`, `menu__close`, `menu__nav`, `menu__phone`, `menu__cta`
+- **`nav`** — список навігаційних посилань у меню:
+  - `nav__list`, `nav__item`, `nav__link`
+- **`hero`** — перший екран із фоновим зображенням та заголовком:
+  - `hero__container`, `hero__soundwave`, `hero__title`
+- **`soundwave`** — декоративний графічний елемент звукової хвилі:
+  - `soundwave__bar`
+- **`section-title`** — уніфікований заголовок секцій:
+  - модифікатор `section-title--align-left` (для секції переваг на планшеті та десктопі)
+- **`product-card`** — картка рекомендованого товару:
+  - `product-card__media`, `product-card__img`, `product-card__title`, `product-card__category`, `product-card__price`
+- **`category-card`** — блок категорії товарів з двома зображеннями різної ширини:
+  - `category-card__gallery`, `category-card__media`, `category-card__media--wide`, `category-card__media--narrow`, `category-card__img`, `category-card__title`
+- **`button`** — єдиний компонент кнопки для дій (`View all`, `Send`):
+  - стани `:hover`, `:focus-visible`, `:active`
+- **`benefits`** — секція переваг купівлі напряму (`Why buy direct from Bose`):
+  - `benefits__title`, `benefits__content`, `benefits__list`, `benefits__item`, `benefits__text`
+- **`contact-form`** — форма зворотного зв'язку в секції контактів:
+  - `contact-form__fields`, `contact-form__submit`
+- **`field`** — уніфіковане поле введення форми:
+  - `field__label`, `field__input`, модифікатор `field__input--textarea`
+- **`contacts`** — блок контактної інформації агенції/магазину:
+  - `contacts__item`, `contacts__label`, `contacts__value`
+- **`footer`** — нижній декоративний банер із зображенням:
+  - `footer__img`
 
-**Pug.** `pages/index.pug` успадковує `layouts/main.pug` (`extends`, `block`, `append`, `prepend`).
-Кожна секція, шапка й футер лежать в окремих файлах і підключаються через `include`.
-Повторювані блоки (навігація, роботи, послуги, статистика, журнал) беруться з масивів у
-`src/data/` і виводяться через `each`. Спільна розмітка (кнопки, іконки, адаптивні
-зображення, картки) винесена в міксини в `src/mixins/`.
+## Брейкпоінти та модульна сітка
 
-**SCSS.** Лише `@use` і `@forward`, у кожній папці є `_index.scss`, єдина точка входу
-`main.scss`. Дизайн-токени живуть у `abstracts/` як map-и й перетворюються на CSS custom
-properties у `:root`. Мобільний підхід (mobile first) реалізує міксин `mq()`. Кожен БЕМ-блок
-лежить в окремому файлі `components/_<block>.scss`.
+Верстка побудована за підходом **mobile-first** із трьома контрольними точками макета:
+
+| Пристрій    |  Ширина макета   | Кількість колонок | Міжколонник (`gutter`) | Бічні відступи (`margin`) |
+| :---------- | :--------------: | :---------------: | :--------------------: | :-----------------------: |
+| **Mobile**  | `320px` (базова) |        `2`        |         `20px`         |          `20px`           |
+| **Tablet**  |     `744px`      |        `6`        |         `24px`         |          `72px`           |
+| **Desktop** |     `1260px`     |       `12`        |         `24px`         |          `120px`          |
 
 ## Інструменти
 
@@ -80,11 +87,3 @@ last 2 Edge versions
 last 2 Safari versions
 last 2 iOS versions
 ```
-
-## Оптимізація
-
-| Що                  | До                        | Після                           |
-| ------------------- | ------------------------- | ------------------------------- |
-| CSS (мінімізований) | {25,7} КБ (`style.css`)   | {22.7} КБ (`dist/assets/*.css`) |
-| CSS (gzip)          | {4,5} КБ                  | {3.9} КБ                        |
-| Зображення (всі)    | {6.7} MБ (оригінали JPEG) | {0.5} MБ (AVIF)                 |
