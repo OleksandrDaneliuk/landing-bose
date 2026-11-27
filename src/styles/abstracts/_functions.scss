@@ -1,0 +1,9 @@
+@use 'sass:math';
+
+@function rem($px) {
+  @if math.is-unitless($px) {
+    @return math.div($px, 16) * 1rem;
+  }
+
+  @error 'Значення #{$px} у функції rem() має бути без одиниць виміру (наприклад, rem(24)).';
+}
