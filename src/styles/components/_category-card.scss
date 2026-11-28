@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .category-card__media--wide {
+    grid-column: span 1;
+
+    @include mq(tablet) {
+      grid-column: span 4;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 8;
+    }
+  }
+
+  .category-card__media--narrow {
+    grid-column: span 1;
+
+    @include mq(tablet) {
+      grid-column: span 2;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
+  }
+
+  .category-card__title {
+    grid-column: 1 / -1;
+  }
+}

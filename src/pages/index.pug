@@ -1,0 +1,50 @@
+extends ../layouts/main.pug
+
+block content
+  section.hero
+    .container.grid.grid--debug
+      .hero__content
+        h1.hero__title The world shades. Your music shines.
+
+  section.recommended
+    .container.grid.grid--debug
+      h2.section-title.recommended__title Recommended
+      article.product-card.recommended__item Product 1
+      article.product-card.recommended__item Product 2
+      article.product-card.recommended__item Product 3
+
+  section.categories
+    .container.grid.grid--debug
+      h2.section-title.categories__title Browse Bose products by category
+
+      article.category-card.categories__item.grid
+        .category-card__media.category-card__media--wide Wide photo
+        .category-card__media.category-card__media--narrow Narrow photo
+        h3.category-card__title Headphones & earbuds
+
+      article.category-card.categories__item.grid
+        .category-card__media.category-card__media--wide Wide photo
+        .category-card__media.category-card__media--narrow Narrow photo
+        h3.category-card__title Speakers
+
+      article.category-card.categories__item.grid
+        .category-card__media.category-card__media--narrow Narrow photo
+        .category-card__media.category-card__media--wide Wide photo
+        h3.category-card__title Audio sunglasses
+
+      .categories__action
+        a.button(href="#") View all
+
+  section.benefits
+    .container.grid.grid--debug
+      h2.section-title.section-title--align-left.benefits__title Why buy direct from Bose
+      .benefits__body Benefits list & description
+
+  section.contact-section
+    .container.grid.grid--debug
+      h2.section-title.contact-section__title Contact us
+      form.contact-form.contact-section__form Form
+      .contacts.contact-section__info Contacts
+
+  footer.footer
+    //- Повноширинний нижній банер

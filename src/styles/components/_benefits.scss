@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .benefits__title {
+    grid-column: 1 / -1;
+
+    @include mq(tablet) {
+      grid-column: 1 / 4;
+    }
+
+    @include mq(desktop) {
+      grid-column: 1 / 6;
+    }
+  }
+
+  .benefits__body {
+    grid-column: 1 / -1;
+
+    @include mq(tablet) {
+      grid-column: 4 / 7;
+    }
+
+    @include mq(desktop) {
+      grid-column: 6 / 11;
+    }
+  }
+}
