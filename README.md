@@ -87,3 +87,31 @@ last 2 Edge versions
 last 2 Safari versions
 last 2 iOS versions
 ```
+
+## Архітектура стилів
+
+Архітектура CSS побудована на поєднанні методології **БЕМ (BEM)** та нативних каскадних шарів **CSS `@layer`**.
+
+### Структура директорій (`src/styles/`)
+
+- **`abstracts/`** — дизайн-токени (`_variables.scss`), функції (`_functions.scss`), міксини (`_mixins.scss`). Не генерує CSS напряму.
+- **`reset/`** (`@layer reset`) — базове скидання стилів браузера (`_reset.scss`) та оголошення глобального порядку шарів.
+- **`base/`** (`@layer base`) — генерація CSS custom properties у `:root` (`_root.scss`) та базові стилі документа (`_base.scss`).
+- **`layout/`** (`@layer layout`) — макросітка сторінки (`.container`, `.grid` у `_grid.scss`).
+- **`components/`** (`@layer components`) — ізольовані БЕМ-блоки (один блок — один partial-файл `_block-name.scss`).
+- **`utilities/`** (`@layer utilities`) — допоміжні утилітарні класи (`.visually-hidden`, `.is-hidden`).
+- **`main.scss`** — єдина точка входу, яка збирає всі шари через `@use`.
+
+### Правила іменування та ізоляції (БЕМ)
+
+- **Формат класів:** `block`, `block__element`, `block--modifier`, `block__element--modifier` (у нижньому регістрі через `kebab-case`).
+- **Незалежність блоків:** блок не задає власних зовнішніх відступів (`margin`) або позиціонування. Розміщення елемента всередині батьківської сітки реалізується через **БЕМ-мікс** (наприклад, `class="product-card recommended__item"`).
+- **Обмеження селекторів:** заборонено використання `#id`, селекторів за тегами всередині компонентів (наприклад, `.card h3`), вкладеності глибше 3 рівнів та `!important`.
+
+### Порядок каскаду (`@layer`)
+
+У проєкті оголошено фіксований порядок пріоритетності шарів (від найнижчого до найвищого):
+
+```scss
+@layer reset, base, layout, components, utilities;
+```
