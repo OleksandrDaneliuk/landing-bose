@@ -1,11 +1,13 @@
-.container {
-  width: calc(100% - 2 * var(--layout-margin));
-  max-width: var(--grid-desktop-reference-content-width);
-  margin-inline: auto;
-}
+@layer layout {
+  .container {
+    width: calc(100% - 2 * var(--layout-margin));
+    max-width: var(--grid-desktop-reference-content-width);
+    margin-inline: auto;
+  }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
-  column-gap: var(--layout-gutter);
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+    column-gap: var(--layout-gutter);
+  }
 }
