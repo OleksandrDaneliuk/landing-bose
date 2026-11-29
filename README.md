@@ -2,7 +2,9 @@
 
 Адаптивний промо-лендінг аудіотехніки **Bose**, реалізований за допомогою автоматизованого фронтенд-процесу на базі **Vite**, **Pug** та модульного **SCSS**.
 
-**Демо:** https://OleksandrDaneliuk.github.io/landing-bose/
+- **Варіант:** №3 — Bose (сторінка v2 Bose), архітектура `BEM + @layer`
+- **Макет Figma:** [BOSE New Version (v2 Bose)](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6703-88&p=f&t=tAUceb5DWq1YiU9g-0)
+- **Демо (GitHub Pages):** https://OleksandrDaneliuk.github.io/landing-bose/
 
 ## Вимоги до середовища
 
@@ -63,6 +65,12 @@ npm run images     # AVIF/WebP/JPEG з images-src/ у src/assets/images/
 | **Mobile**  | `320px` (базова) |        `2`        |         `20px`         |          `20px`           |
 | **Tablet**  |     `744px`      |        `6`        |         `24px`         |          `72px`           |
 | **Desktop** |     `1260px`     |       `12`        |         `24px`         |          `120px`          |
+
+### Реалізація сітки
+
+- **Контейнер (`.container`)** у шарі `@layer layout` (`src/styles/layout/_grid.scss`) обмежує максимальну ширину контенту (`1260px`), центрує його (`margin-inline: auto`) та задає адаптивні бічні поля (`padding-inline`) через CSS-змінну `--container-margin` (`20px → 72px → 120px`), яка оновлюється на медіазапитах `@include mq(tablet)` (`744px`) та `@include mq(desktop)` (`1260px`).
+- **Модульна сітка (`.grid`)** побудована на **CSS Grid** (`display: grid; grid-template-columns: repeat(var(--grid-columns), 1fr); column-gap: var(--grid-gutter);`). Значення `--grid-columns` (`2 → 6 → 12`) та `--grid-gutter` (`20px → 24px → 24px`) перевизначаються декларативно через CSS custom properties без дублювання правил сітки.
+- **Позиціонування блоків** у секціях виконано через **БЕМ-мікси** (наприклад, `.recommended__item`, `.benefits__title`, `.contact-form`), де властивість `grid-column` визначає потрібний діапазон колонок для кожного брейкпоінта, залишаючи самі БЕМ-блоки незалежними від зовнішньої розкладки.
 
 ## Інструменти
 
