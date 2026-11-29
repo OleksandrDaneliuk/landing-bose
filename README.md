@@ -115,3 +115,27 @@ last 2 iOS versions
 ```scss
 @layer reset, base, layout, components, utilities;
 ```
+
+## Pixel Perfect Verification
+
+Верстку звірено з макетом Figma за допомогою розширення **PerfectPixel** на трьох контрольних ширинах (`320px`, `744px`, `1260px`) із відхиленням метрик не більше `5px`.
+
+> **Примітка щодо логотипа Bose:** у вихідному макеті Figma логотип доданий як растрове зображення (`.png`) із невеликими прозорими відступами всередині шару, тоді як у верстці він реалізований через векторний SVG-спрайт (`#logo-bose`) для збереження чіткості на всіх екранах та керування кольором через `currentColor`. Через різницю між межами растрового шару в макеті та векторного контуру в накладанні PerfectPixel присутнє незначне розходження.
+
+<details>
+<summary><strong>Mobile — 320px</strong> (<code>320 × 4613 px</code>)</summary>
+
+![PerfectPixel 320px](./screenshots/320.png)
+</details>
+
+<details>
+<summary><strong>Tablet — 744px</strong> (<code>744 × 5617 px</code>)</summary>
+
+![PerfectPixel 744px](./screenshots/744.png)
+</details>
+
+<details>
+<summary><strong>Desktop — 1260px</strong> (<code>1260 × 4629 px</code>)</summary>
+
+![PerfectPixel 1260px](./screenshots/1260.png)
+</details>
