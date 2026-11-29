@@ -10,12 +10,8 @@ header#top.header
         span.header__phone-number +1 234 555-55-55
         +icon("icon-phone", 24, 24).header__phone-icon
 
-      label.header__burger(
-        for="menu-toggle"
-        role="button"
-        tabindex="0"
-        aria-label="Open navigation menu"
-      )
+      label.header__burger(for="menu-toggle" tabindex="0")
+        span.visually-hidden Open navigation menu
         span.header__burger-line.header__burger-line--top
         span.header__burger-line.header__burger-line--middle
         span.header__burger-line.header__burger-line--bottom

@@ -6,12 +6,8 @@ aside.menu(aria-label="Mobile and desktop navigation")
       a.menu__logo(href="#top" aria-label="Bose home")
         +icon("logo-bose", 191, 24).menu__logo-icon
 
-      label.menu__close(
-        for="menu-toggle"
-        role="button"
-        tabindex="0"
-        aria-label="Close navigation menu"
-      )
+      label.menu__close(for="menu-toggle" tabindex="0")
+        span.visually-hidden Close navigation menu
         +icon("icon-close", 24, 24).menu__close-icon
 
     nav.nav.menu__nav(aria-label="Primary")
