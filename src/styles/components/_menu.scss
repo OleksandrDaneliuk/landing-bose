@@ -24,11 +24,7 @@
     padding-block: var(--space-24) var(--space-48);
 
     @include mq(tablet) {
-      padding-block: var(--space-48) var(--space-64);
-    }
-
-    @include mq(desktop) {
-      padding-block: var(--space-64);
+      padding-block: var(--space-32) var(--space-64);
     }
   }
 
@@ -36,10 +32,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: var(--space-48);
+    margin-bottom: rem(56);
 
-    @include mq(desktop) {
-      margin-bottom: var(--space-64);
+    @include mq(tablet) {
+      margin-bottom: rem(88);
     }
   }
 
@@ -55,11 +51,11 @@
   }
 
   .menu__logo-icon {
-    width: 130px;
+    width: 126px;
     height: 16px;
 
     @include mq(tablet) {
-      width: 191px;
+      width: 190px;
       height: 24px;
     }
   }
@@ -74,9 +70,24 @@
     cursor: pointer;
     border-radius: 4px;
 
+    @include mq(tablet) {
+      width: 32px;
+      height: 32px;
+    }
+
     &:focus-visible {
       outline: 2px solid var(--color-border-focus);
       outline-offset: 4px;
+    }
+  }
+
+  .menu__close-icon {
+    width: 24px;
+    height: 24px;
+
+    @include mq(tablet) {
+      width: 32px;
+      height: 32px;
     }
   }
 
@@ -84,7 +95,7 @@
     margin-bottom: var(--space-40);
 
     @include mq(desktop) {
-      margin-bottom: var(--space-48);
+      padding-left: 1px;
     }
   }
 
@@ -93,6 +104,10 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-16);
+
+    @include mq(desktop) {
+      padding-left: 1px;
+    }
   }
 
   .menu__phone {

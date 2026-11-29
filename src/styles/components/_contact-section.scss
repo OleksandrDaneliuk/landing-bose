@@ -5,7 +5,11 @@
     padding-block: var(--space-96);
 
     @include mq(tablet) {
-      padding-block: var(--space-120);
+      padding-block: rem(120);
+    }
+
+    @include mq(desktop) {
+      padding-block: rem(120) rem(118);
     }
   }
 

@@ -2,10 +2,10 @@
 
 @layer components {
   .benefits {
-    padding-top: rem(94);
+    padding-top: var(--space-96);
 
     @include mq(tablet) {
-      padding-top: var(--space-120);
+      padding-top: rem(120);
     }
   }
 

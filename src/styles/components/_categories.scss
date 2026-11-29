@@ -2,10 +2,14 @@
 
 @layer components {
   .categories {
-    padding-top: rem(92);
+    padding-top: var(--space-96);
 
     @include mq(tablet) {
-      padding-top: var(--space-120);
+      padding-top: rem(92);
+    }
+
+    @include mq(desktop) {
+      padding-top: rem(120);
     }
   }
 
@@ -15,11 +19,12 @@
 
     @include mq(tablet) {
       grid-column: 2 / 6;
-      margin-bottom: var(--space-64);
+      margin-bottom: rem(92);
     }
 
     @include mq(desktop) {
       grid-column: 4 / 10;
+      margin-bottom: var(--space-64);
     }
   }
 

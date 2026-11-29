@@ -35,11 +35,11 @@
     object-fit: cover;
 
     @include mq(tablet) {
-      height: 187px;
+      height: 184px;
     }
 
     @include mq(desktop) {
-      height: 320px;
+      height: 324px;
     }
   }
 

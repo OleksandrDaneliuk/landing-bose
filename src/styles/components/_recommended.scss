@@ -5,7 +5,7 @@
     padding-top: var(--space-64);
 
     @include mq(tablet) {
-      padding-top: var(--space-120);
+      padding-top: rem(120);
     }
   }
 

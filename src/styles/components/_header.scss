@@ -10,11 +10,7 @@
     padding-block: var(--space-24);
 
     @include mq(tablet) {
-      padding-block: var(--space-48);
-    }
-
-    @include mq(desktop) {
-      padding-block: var(--space-64);
+      padding-block: var(--space-32);
     }
   }
 
@@ -36,11 +32,11 @@
   }
 
   .header__logo-icon {
-    width: 130px;
+    width: 126px;
     height: 16px;
 
     @include mq(tablet) {
-      width: 191px;
+      width: 190px;
       height: 24px;
     }
   }
@@ -90,6 +86,11 @@
   .header__phone-icon {
     width: 24px;
     height: 24px;
+
+    @include mq(tablet) {
+      width: 32px;
+      height: 32px;
+    }
   }
 
   .header__burger {
@@ -104,6 +105,13 @@
     cursor: pointer;
     border-radius: 4px;
 
+    @include mq(tablet) {
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      padding: 4px;
+    }
+
     &:focus-visible {
       outline: 2px solid var(--color-border-focus);
       outline-offset: 4px;
@@ -116,15 +124,28 @@
     height: 2px;
     background-color: currentcolor;
     border-radius: 1px;
+
+    @include mq(tablet) {
+      width: 24px;
+      height: 3px;
+    }
   }
 
   .header__burger:hover .header__burger-line--top,
   .header__burger:focus-visible .header__burger-line--top {
     width: 12px;
+
+    @include mq(tablet) {
+      width: 16px;
+    }
   }
 
   .header__burger:hover .header__burger-line--bottom,
   .header__burger:focus-visible .header__burger-line--bottom {
     width: 8px;
+
+    @include mq(tablet) {
+      width: 11px;
+    }
   }
 }
