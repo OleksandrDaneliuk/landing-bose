@@ -11,10 +11,6 @@
     background-color: var(--color-surface-menu);
     opacity: 0;
     transform: translateX(100%);
-    transition:
-      transform 0.35s ease,
-      opacity 0.3s ease,
-      visibility 0.35s;
   }
 
   .menu-toggle:checked ~ .menu {
@@ -77,11 +73,6 @@
     color: var(--color-text-primary);
     cursor: pointer;
     border-radius: 4px;
-    transition: transform 0.2s ease;
-
-    &:hover {
-      transform: rotate(90deg);
-    }
 
     &:focus-visible {
       outline: 2px solid var(--color-border-focus);
@@ -130,10 +121,6 @@
     text-decoration: none;
     text-transform: uppercase;
     border-bottom: 1px solid currentcolor;
-
-    &:hover {
-      opacity: 0.75;
-    }
 
     &:focus-visible {
       outline: 2px solid var(--color-border-focus);

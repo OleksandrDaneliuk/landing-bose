@@ -12,9 +12,6 @@
     background-color: var(--color-surface-input);
     border: var(--control-border-width) solid transparent;
     border-radius: var(--radius-control);
-    transition:
-      border-color 0.2s ease,
-      color 0.2s ease;
 
     &::placeholder {
       color: var(--color-text-placeholder);

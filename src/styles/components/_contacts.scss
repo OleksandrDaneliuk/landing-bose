@@ -14,13 +14,16 @@
     color: var(--color-text-muted);
   }
 
+  .contacts__value {
+    margin: 0;
+  }
+
   .contacts__link {
     @include typography(body);
 
     color: var(--color-text-secondary);
     text-decoration: none;
     border-radius: 4px;
-    transition: color 0.2s ease;
 
     &:hover {
       color: var(--color-text-primary);
