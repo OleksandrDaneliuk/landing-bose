@@ -156,7 +156,7 @@ last 2 iOS versions
 <details>
 <summary><strong>W3C HTML Validator</strong> (<code>0 errors, 0 warnings</code>)</summary>
 
-![W3C Validator](./screenshots/w3c-validator.png)
+![W3C Validator](./screenshots/w3c-validation.png)
 </details>
 
 <details>
