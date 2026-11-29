@@ -139,3 +139,26 @@ last 2 iOS versions
 
 ![PerfectPixel 1260px](./screenshots/1260.png)
 </details>
+
+## Quality Assurance: W3C Validation & PageSpeed Insights
+
+- **W3C Markup Validation:** 0 помилок, 0 попереджень.
+- **PageSpeed Insights:** усі чотири показники (_Performance, Accessibility, Best Practices, SEO_) у зеленій зоні (`91–100`) для мобільної та десктопної версій.
+
+<details>
+<summary><strong>W3C HTML Validator</strong> (<code>0 errors, 0 warnings</code>)</summary>
+
+![W3C Validator](./screenshots/w3c-validator.png)
+</details>
+
+<details>
+<summary><strong>PageSpeed Insights — Mobile</strong> (<code>Performance: 96 | Accessibility: 92 | Best Practices: 100 | SEO: 91</code>)</summary>
+
+![PageSpeed Mobile](./screenshots/pagespeed-mobile.png)
+</details>
+
+<details>
+<summary><strong>PageSpeed Insights — Desktop</strong> (<code>Performance: 100 | Accessibility: 92 | Best Practices: 100 | SEO: 91</code>)</summary>
+
+![PageSpeed Desktop](./screenshots/pagespeed-desktop.png)
+</details>
