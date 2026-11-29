@@ -1,0 +1,14 @@
+include ../../mixins/category-card.pug
+
+section#categories.categories
+  .container.grid
+    h2.section-title.categories__title
+      | Browse Bose
+      br
+      | products by category
+
+    each category in categories
+      +category-card(category).categories__item
+
+    .categories__action
+      a.button.categories__button(href="#") View all

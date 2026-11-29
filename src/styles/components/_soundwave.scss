@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .soundwave {
+    display: inline-flex;
+    color: var(--color-text-primary);
+  }
+
+  .soundwave__icon {
+    width: 32px;
+    height: 44px;
+
+    @include mq(tablet) {
+      width: 42px;
+      height: 58px;
+    }
+  }
+}

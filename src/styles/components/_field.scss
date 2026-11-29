@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .field__input {
+    @include typography(input);
+
+    display: block;
+    width: 100%;
+    height: var(--control-input-height);
+    padding: var(--control-input-padding-y) var(--control-input-padding-x);
+    color: var(--color-text-placeholder);
+    background-color: var(--color-surface-input);
+    border: var(--control-border-width) solid transparent;
+    border-radius: var(--radius-control);
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &::placeholder {
+      color: var(--color-text-placeholder);
+    }
+
+    &:hover {
+      border-color: var(--color-border-hover);
+    }
+
+    &:focus-visible {
+      color: var(--color-text-primary);
+      border-color: var(--color-border-focus);
+      outline: none;
+    }
+
+    &:not(:placeholder-shown) {
+      color: var(--color-text-primary);
+    }
+
+    &:user-invalid {
+      border-color: #d93025;
+    }
+  }
+
+  .field__input--textarea {
+    height: 148px;
+    resize: vertical;
+    border-radius: var(--radius-textarea);
+  }
+}

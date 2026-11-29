@@ -1,0 +1,44 @@
+section#contacts.contact-section
+  .container.grid
+    h2.section-title.contact-section__title Contact us
+
+    form.contact-form.contact-section__form(action="#" method="post")
+      .field.contact-form__field
+        label.visually-hidden(for="contact-name") Name
+        input#contact-name.field__input(
+          type="text"
+          name="name"
+          placeholder="Name"
+          autocomplete="name"
+          required
+        )
+
+      .field.contact-form__field
+        label.visually-hidden(for="contact-email") Email
+        input#contact-email.field__input(
+          type="email"
+          name="email"
+          placeholder="Email"
+          autocomplete="email"
+          required
+        )
+
+      .field.contact-form__field
+        label.visually-hidden(for="contact-message") Message
+        textarea#contact-message.field__input.field__input--textarea(
+          name="message"
+          placeholder="Message"
+          required
+        )
+
+      button.button.contact-form__submit(type="submit") Send
+
+    dl.contacts.contact-section__info
+      each item in contactsList
+        .contacts__item
+          dt.contacts__label= item.label
+          dd.contacts__value
+            if item.external
+              a.contacts__link(href=item.href target="_blank" rel="noopener noreferrer")!= item.value.replace(/\n/g, "<br>")
+            else
+              a.contacts__link(href=item.href)= item.value
