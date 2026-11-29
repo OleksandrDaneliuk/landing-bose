@@ -2,7 +2,7 @@
 
 @layer components {
   .recommended {
-    padding-top: var(--space-96);
+    padding-top: var(--space-64);
 
     @include mq(tablet) {
       padding-top: var(--space-120);

@@ -2,7 +2,7 @@
 
 @layer components {
   .categories {
-    padding-top: var(--space-96);
+    padding-top: rem(92);
 
     @include mq(tablet) {
       padding-top: var(--space-120);
