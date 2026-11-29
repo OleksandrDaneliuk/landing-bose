@@ -22,7 +22,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       HUSKY: 0
-      BASE_PATH: /landing-keepsake-vite/
+      BASE_PATH: /landing-bose/
     steps:
       - uses: actions/checkout@v4
 
